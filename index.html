@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Font Pairing &amp; Editorial Hierarchy — Principles of Visual Typography</title>
+  <meta name="description" content="Learn proven font pairing rules, contrast matrices, and multi-tier editorial hierarchy systems for magazines, marketing sites, and brand storytelling." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://bigmac-nano.github.io/font-pairing-hierarchy/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Font Pairing &amp; Editorial Hierarchy — Principles of Visual Typography" />
+  <meta property="og:description" content="Master contrast-driven font pairing and structured typographic hierarchy across editorial and digital design systems." />
+  <meta property="og:url" content="https://bigmac-nano.github.io/font-pairing-hierarchy/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://bigmac-nano.github.io/font-pairing-hierarchy/#webpage",
+        "url": "https://bigmac-nano.github.io/font-pairing-hierarchy/",
+        "name": "Font Pairing & Editorial Hierarchy — Principles of Visual Typography",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://bigmac-nano.github.io/font-pairing-hierarchy/#article",
+        "headline": "Font Pairing & Editorial Hierarchy for Print and Digital Design",
+        "description": "A studio guide to contrast-based typeface pairing, editorial grid hierarchy, and optical harmony.",
+        "author": {
+          "@type": "Organization",
+          "name": "Modernist Editorial Design Studio"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --panel: #EEF2FF;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --indigo: #4338CA;
+      --teal: #0D9488;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'Fira Code', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.72;
+    }
+    .hero-band {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      padding: 3.4rem 1.5rem 3.2rem;
+      border-bottom: 4px solid var(--indigo);
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #5EEAD4;
+      margin-bottom: 0.9rem;
+      display: inline-block;
+    }
+    .hero-band h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+      line-height: 1.1;
+      font-weight: 400;
+      margin: 0 0 1.1rem;
+      color: #FFFFFF;
+    }
+    .hero-band p {
+      margin: 0;
+      color: #CBD5E1;
+      font-size: 1.05rem;
+      max-width: 58ch;
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card h2 {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #A5B4FC;
+      margin: 0 0 0.85rem;
+    }
+    .hero-card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: #E2E8F0;
+    }
+    .hero-card li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.45rem;
+    }
+    .hero-card li:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero-card code { color: #5EEAD4; font-family: var(--mono); font-size: 0.8rem; }
+    .subnav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .subnav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .subnav a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .subnav a:hover { color: var(--indigo); }
+    .main-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.8rem 1.5rem 4.2rem;
+    }
+    .main-wrap h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-weight: 400;
+      margin: 2.6rem 0 0.9rem;
+      color: var(--ink);
+      scroll-margin-top: 4.5rem;
+    }
+    .main-wrap h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.5rem;
+      color: var(--ink);
+    }
+    .main-wrap p {
+      margin: 0 0 1.15rem;
+      color: var(--ink-2);
+      font-size: 1.01rem;
+    }
+    .figure-frame {
+      margin: 2rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    .figure-frame svg { display: block; width: 100%; height: auto; }
+    .figure-frame figcaption {
+      padding: 0.85rem 1.25rem;
+      background: #F1F5F9;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+    .figure-frame figcaption strong {
+      font-family: var(--mono);
+      color: var(--indigo);
+      font-size: 0.76rem;
+      margin-right: 0.5rem;
+    }
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin: 1.8rem 0;
+    }
+    .recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem 1.35rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+    .recipe-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--indigo);
+      margin-bottom: 0.65rem;
+    }
+    .recipe-sample {
+      font-size: 1.55rem;
+      line-height: 1.18;
+      margin: 0 0 0.5rem;
+      color: var(--ink);
+    }
+    .recipe-card p {
+      font-size: 0.89rem;
+      margin: 0;
+      color: var(--muted);
+    }
+    .switcher-panel {
+      margin: 2rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.45rem 1.55rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .switcher-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--ink-2);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo);
+    }
+    .switcher-canvas {
+      border: 1px dashed #CBD5E1;
+      border-radius: 10px;
+      padding: 1.5rem;
+      background: #F8FAFC;
+    }
+    .switcher-canvas .kicker-preview {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin: 0 0 0.4rem;
+    }
+    .switcher-canvas .h-preview {
+      margin: 0 0 0.65rem;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .switcher-canvas .b-preview {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--ink-2);
+      max-width: 60ch;
+    }
+    .transition-callout {
+      margin-top: 2.8rem;
+      padding: 1.6rem 1.8rem;
+      background: var(--panel);
+      border: 1px solid #C7D2FE;
+      border-radius: 14px;
+    }
+    .transition-callout h3 {
+      margin: 0 0 0.5rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.45rem;
+      color: var(--ink);
+    }
+    .transition-callout p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink-2);
+    }
+    .transition-link {
+      color: var(--indigo);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+    .transition-link:hover { color: var(--teal); }
+    .cloud-stack-links {
+      max-width: 960px;
+      margin: 0 auto 2.5rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .cloud-stack-links h2 { margin: 0 0 0.65rem; font-size: 1.15rem; }
+    .cloud-stack-links ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .cloud-stack-links a { color: var(--indigo); font-weight: 600; }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.8rem 1.5rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    @media (max-width: 820px) {
+      .hero-inner, .recipe-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-band">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-eyebrow">Editorial Design Monograph &middot; Part 02</span>
+        <h1>Font Pairing &amp; Editorial Hierarchy for Print and Digital Design</h1>
+        <p>
+          Great typography is rarely a solo performance. Learn how deliberate contrast between serif, sans-serif, and technical monospace families creates effortless visual hierarchy, guides scanning behavior, and gives publications unmistakable rhythm.
+        </p>
+      </div>
+      <aside class="hero-card" aria-label="Study specifications">
+        <h2>Pairing Architecture Summary</h2>
+        <ul>
+          <li><span>Max Families</span><code>2 Primary + 1 Mono</code></li>
+          <li><span>Core Lever</span><code>Structural Contrast</code></li>
+          <li><span>Scale Anchor</span><code>1.25 – 1.33 Ratio</code></li>
+          <li><span>Mirror Node</span><code>GitHub Pages</code></li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="subnav" aria-label="Section navigation">
+    <div class="subnav-inner">
+      <a href="#contrast-rule">The Contrast Rule</a>
+      <a href="#pairing-matrix">Contrast Matrix</a>
+      <a href="#editorial-hierarchy">Editorial Hierarchy</a>
+      <a href="#pairing-recipes">Pairing Recipes</a>
+      <a href="#live-switcher">Live Hierarchy Preview</a>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+    <h2 id="contrast-rule">Why Contrast Beats Similarity in Typeface Pairing</h2>
+    <p>
+      The most frequent mistake in graphic design and marketing layout is pairing two typefaces that look nearly—but not quite—identical. Setting a headline in Helvetica and body copy in Arial, or mixing Garamond with Caslon on the same brochure, creates subtle visual dissonance. The reader's eye senses a mismatch without understanding why, giving the composition an accidental, unpolished impression.
+    </p>
+    <p>
+      Successful font pairing obeys a deceptively simple law: <strong>seek deliberate contrast in classification while preserving quiet harmony in proportion</strong>. Pairing an expressive high-contrast editorial serif headline with a crisp geometric or humanist sans-serif body immediately clarifies which elements announce big ideas and which elements carry sustained reading. When both typefaces share a compatible x-height feel or open counter rhythm, the contrast reads as intentional editorial sophistication rather than visual collision.
+    </p>
+    <p>
+      Alternatively, designers can achieve extraordinary elegance with a <em>superfamily</em>—a single type system offering coordinated Serif, Sans, and Monospace companions drawn on the exact same vertical skeleton. Superfamilies eliminate proportion friction automatically, allowing editorial teams to switch voices across headlines, captions, footnotes, and data callouts while keeping baseline rhythm locked tight.
+    </p>
+
+    <h2 id="pairing-matrix">The Four-Quadrant Typographic Contrast Matrix</h2>
+    <p>
+      Before testing random font combinations, map your composition along two axes: <strong>Structural Classification</strong> (serif, slab, sans, monospace) and <strong>Visual Voice</strong> (authoritative, warm, technical, expressive). High-performing pairings separate clearly across at least two dimensions—such as Serif + Sans combined with Bold Display + Regular Text—so each typographic role remains distinct across desktop monitors and mobile viewports.
+    </p>
+
+    <figure class="figure-frame">
+      <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-quadrant typographic contrast matrix plotting weak discordant pairings against high-contrast editorial and technical font combinations">
+        <rect width="880" height="340" fill="#FFFFFF" />
+        <!-- Quadrant Backgrounds -->
+        <rect x="76" y="34" width="374" height="128" fill="#FEF2F2" />
+        <rect x="450" y="34" width="374" height="128" fill="#EEF2FF" />
+        <rect x="76" y="162" width="374" height="128" fill="#F8FAFC" />
+        <rect x="450" y="162" width="374" height="128" fill="#F0FDFA" />
+
+        <!-- Axes -->
+        <line x1="450" y1="24" x2="450" y2="300" stroke="#0F172A" stroke-width="1.6" />
+        <line x1="64" y1="162" x2="836" y2="162" stroke="#0F172A" stroke-width="1.6" />
+
+        <!-- Axis Labels -->
+        <text x="450" y="18" text-anchor="middle" font-family="'Fira Code', monospace" font-size="10.5" font-weight="500" fill="#4338CA">HIGH VISUAL / SCALE CONTRAST</text>
+        <text x="450" y="322" text-anchor="middle" font-family="'Fira Code', monospace" font-size="10.5" fill="#64748B">LOW SCALE CONTRAST</text>
+        <text x="20" y="166" font-family="'Fira Code', monospace" font-size="10" fill="#64748B" transform="rotate(-90 20 166)" text-anchor="middle">SIMILAR STRUCTURE</text>
+        <text x="860" y="166" font-family="'Fira Code', monospace" font-size="10" font-weight="500" fill="#0D9488" transform="rotate(90 860 166)" text-anchor="middle">DISTINCT STRUCTURE</text>
+
+        <!-- Quadrant 1: Top Left -->
+        <text x="98" y="64" font-family="'Fira Code', monospace" font-size="10.5" fill="#DC2626">AVOID · UNCANNY OVERLAP</text>
+        <text x="98" y="92" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="700" fill="#0F172A">Two Near-Identical Grotesques</text>
+        <text x="98" y="116" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" fill="#475569">Competing stroke weights create</text>
+        <text x="98" y="135" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" fill="#475569">accidental friction without clarity.</text>
+
+        <!-- Quadrant 2: Top Right -->
+        <text x="472" y="64" font-family="'Fira Code', monospace" font-size="10.5" font-weight="500" fill="#4338CA">IDEAL · EDITORIAL AUTHORITY</text>
+        <text x="472" y="94" font-family="'DM Serif Display', Georgia, serif" font-size="21" fill="#0F172A">Display Serif + Clean Sans</text>
+        <text x="472" y="118" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" fill="#334155">Instant hierarchy between headlines</text>
+        <text x="472" y="137" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" fill="#334155">and long-form reading paragraphs.</text>
+
+        <!-- Quadrant 3: Bottom Left -->
+        <text x="98" y="192" font-family="'Fira Code', monospace" font-size="10.5" fill="#475569">SAFE · SINGLE VARIABLE FAMILY</text>
+        <text x="98" y="220" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="700" fill="#0F172A">One Superfamily, Varied Weights</text>
+        <text x="98" y="244" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" fill="#475569">Relies on Bold vs Regular weight</text>
+        <text x="98" y="263" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" fill="#475569">and tight size ratios for Swiss clarity.</text>
+
+        <!-- Quadrant 4: Bottom Right -->
+        <text x="472" y="192" font-family="'Fira Code', monospace" font-size="10.5" font-weight="500" fill="#0D9488">TECHNICAL · METADATA PRECISION</text>
+        <text x="472" y="220" font-family="'Fira Code', monospace" font-size="15.5" font-weight="500" fill="#0F172A">Humanist Sans + Monospace</text>
+        <text x="472" y="244" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" fill="#334155">Separates narrative copy from tags,</text>
+        <text x="472" y="263" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" fill="#334155">timestamps, specs, and tabular data.</text>
+      </svg>
+      <figcaption>
+        <strong>Figure 2.1</strong> Mapping font combinations across structural and scale contrast reveals why distinct classifications outperform look-alike pairings.
+      </figcaption>
+    </figure>
+
+    <h2 id="editorial-hierarchy">Architecting Multi-Tier Editorial Hierarchy</h2>
+    <p>
+      Readers scan digital articles in distinct visual passes before committing to paragraph-level comprehension. A well-engineered typographic hierarchy gives every level of information an unmistakable visual cue—combining size jumps, font weight shifts, color luminance contrast, and deliberate vertical whitespace—so the eye glides effortlessly from masthead to conclusion.
+    </p>
+
+    <figure class="figure-frame">
+      <svg viewBox="0 0 880 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Editorial hierarchy blueprint showing six levels from section kicker to headline, lead deck, body copy, and marginalia">
+        <rect width="880" height="270" fill="#F8FAFC" />
+        <rect x="44" y="24" width="540" height="222" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4" />
+
+        <!-- Kicker -->
+        <text x="72" y="54" font-family="'Fira Code', monospace" font-size="10.5" font-weight="500" fill="#0D9488">LEVEL 01 · KICKER · 11PX UPPERCASE</text>
+        <!-- Headline -->
+        <text x="72" y="96" font-family="'DM Serif Display', Georgia, serif" font-size="34" fill="#0F172A">Rhythm &amp; Editorial Order</text>
+        <!-- Deck -->
+        <text x="72" y="128" font-family="'Plus Jakarta Sans', sans-serif" font-size="14.5" font-weight="500" fill="#475569">A concise introductory deck bridges the emotional hook</text>
+        <text x="72" y="148" font-family="'Plus Jakarta Sans', sans-serif" font-size="14.5" font-weight="500" fill="#475569">of the headline with the analytical depth of the essay.</text>
+        <!-- Divider -->
+        <line x1="72" y1="166" x2="544" y2="166" stroke="#E2E8F0" stroke-width="1" />
+        <!-- Body -->
+        <text x="72" y="192" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" fill="#334155">Level 04 body copy maintains 60–75 characters per line with generous</text>
+        <text x="72" y="211" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" fill="#334155">1.70 line-height so long technical sections stay comfortable on every screen.</text>
+        <text x="72" y="232" font-family="'Fira Code', monospace" font-size="10" fill="#64748B">LEVEL 05 · CAPTION &amp; METADATA · 12PX MUTED</text>
+
+        <!-- Right-hand Callout Annotations -->
+        <g transform="translate(612, 34)">
+          <rect width="224" height="58" rx="8" fill="#EEF2FF" stroke="#C7D2FE" />
+          <text x="14" y="24" font-family="'Fira Code', monospace" font-size="10.5" font-weight="500" fill="#4338CA">SIZE RATIO: 2.2x JUMP</text>
+          <text x="14" y="43" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" fill="#334155">Headline stands out instantly</text>
+        </g>
+        <g transform="translate(612, 108)">
+          <rect width="224" height="58" rx="8" fill="#F0FDFA" stroke="#99F6E4" />
+          <text x="14" y="24" font-family="'Fira Code', monospace" font-size="10.5" font-weight="500" fill="#0D9488">CONTRAST STEP: 72% INK</text>
+          <text x="14" y="43" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" fill="#334155">Deck softens transition smoothly</text>
+        </g>
+        <g transform="translate(612, 182)">
+          <rect width="224" height="58" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
+          <text x="14" y="24" font-family="'Fira Code', monospace" font-size="10.5" font-weight="500" fill="#0F172A">MEASURE: 65 CHARS MAX</text>
+          <text x="14" y="43" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" fill="#334155">Prevents line-return eye fatigue</text>
+        </g>
+      </svg>
+      <figcaption>
+        <strong>Figure 2.2</strong> Five distinct typographic tiers work together through scale, weight, and tonal contrast to organize long-form reading.
+      </figcaption>
+    </figure>
+
+    <h2 id="pairing-recipes">Four Proven Font Pairing Archetypes</h2>
+    <p>
+      Rather than reinventing pairings from scratch for every brief, seasoned art directors keep reliable pairing archetypes in reserve and adapt them to each brand's voice:
+    </p>
+
+    <div class="recipe-grid">
+      <article class="recipe-card">
+        <span class="recipe-badge">Archetype 01 &middot; Editorial</span>
+        <div class="recipe-sample" style="font-family:var(--serif);">High-Contrast Serif + Neutral Sans</div>
+        <p>Ideal for journalism, culture essays, and advisory brands seeking intellectual warmth anchored by clean digital legibility.</p>
+      </article>
+      <article class="recipe-card">
+        <span class="recipe-badge">Archetype 02 &middot; Product</span>
+        <div class="recipe-sample" style="font-family:var(--sans);font-weight:800;letter-spacing:-0.03em;">Geometric Sans + Humanist Text</div>
+        <p>Pairs punchy, tightly tracked geometric headlines with open-aperture humanist body text for responsive software interfaces.</p>
+      </article>
+      <article class="recipe-card">
+        <span class="recipe-badge">Archetype 03 &middot; Technical</span>
+        <div class="recipe-sample" style="font-family:var(--mono);font-size:1.3rem;">Monospace Headings + Clean Sans</div>
+        <p>Signals engineering rigor and data transparency across documentation hubs, architectural portfolios, and developer tools.</p>
+      </article>
+      <article class="recipe-card">
+        <span class="recipe-badge">Archetype 04 &middot; Reverse</span>
+        <div class="recipe-sample" style="font-family:var(--sans);font-weight:700;">Bold Sans Display + Classic Serif Body</div>
+        <p>Flips the traditional magazine formula, using bold sans titles to punctuate book-like serif essays built for deep immersion.</p>
+      </article>
+    </div>
+
+    <h2 id="live-switcher">Interactive Editorial Hierarchy Preview</h2>
+    <p>
+      Toggle between three classic editorial pairing formulas below to observe how switching the display and body voices shifts the perceived personality of the exact same message.
+    </p>
+
+    <div class="switcher-panel">
+      <div class="switcher-tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-mode="monograph">Editorial Serif + Sans</button>
+        <button class="tab-btn" type="button" data-mode="reverse">Bold Sans + Serif Body</button>
+        <button class="tab-btn" type="button" data-mode="technical">Monospace + Clean Sans</button>
+      </div>
+      <div class="switcher-canvas">
+        <p id="swKicker" class="kicker-preview">ARCHETYPE 01 · EDITORIAL MONOGRAPH</p>
+        <h3 id="swTitle" class="h-preview" style="font-family:var(--serif);font-weight:400;">Clarity Through Intentional Typographic Contrast</h3>
+        <p id="swBody" class="b-preview" style="font-family:var(--sans);">When headline character and body legibility occupy distinct visual lanes, readers absorb complex arguments with less cognitive friction and deeper retention.</p>
+      </div>
+    </div>
+
+    <div class="transition-callout">
+      <h3>Bringing Editorial Typography to the Live Web</h3>
+      <p>
+        Choosing a refined pairing is only half of modern digital execution: those letterforms must also load instantaneously without layout flicker or bloated payloads. Continue directly to our engineering companion guide on <a class="transition-link" href="https://web-font-engineering-guide.netlify.app/" rel="noopener">Web Typography Engineering: WOFF2, Variable Fonts &amp; CSS Font Stacks &rarr;</a> to translate editorial hierarchy into zero-CLS production stylesheets.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Modernist Editorial Design Studio &middot; Monograph 02</span>
+      <span>Distribution Mirror: GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var modes = {
+        monograph: {
+          kicker: "ARCHETYPE 01 · EDITORIAL MONOGRAPH",
+          hFont: "'DM Serif Display', Georgia, serif",
+          hWeight: "400",
+          bFont: "'Plus Jakarta Sans', -apple-system, sans-serif"
+        },
+        reverse: {
+          kicker: "ARCHETYPE 02 · REVERSE MAGAZINE FORMULA",
+          hFont: "'Plus Jakarta Sans', -apple-system, sans-serif",
+          hWeight: "800",
+          bFont: "Georgia, 'Times New Roman', serif"
+        },
+        technical: {
+          kicker: "ARCHETYPE 03 · TECHNICAL SPECIFICATION",
+          hFont: "'Fira Code', ui-monospace, monospace",
+          hWeight: "500",
+          bFont: "'Plus Jakarta Sans', -apple-system, sans-serif"
+        }
+      };
+      var buttons = document.querySelectorAll(".tab-btn");
+      var kEl = document.getElementById("swKicker");
+      var tEl = document.getElementById("swTitle");
+      var bEl = document.getElementById("swBody");
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          buttons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          var cfg = modes[btn.getAttribute("data-mode")] || modes.monograph;
+          kEl.textContent = cfg.kicker;
+          tEl.style.fontFamily = cfg.hFont;
+          tEl.style.fontWeight = cfg.hWeight;
+          bEl.style.fontFamily = cfg.bFont;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
